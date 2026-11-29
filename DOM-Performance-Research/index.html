@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>DOM Performance Research</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="page">
+        <header>
+            <p class="eyebrow">Экспериментальная работа · СКФУ</p>
+            <h1>Оптимизация операций с DOM</h1>
+            <p class="lead">Сравнение трёх способов изменения набора DOM-элементов при одинаковом конечном состоянии
+                интерфейса.</p>
+        </header>
+        <section class="panel controls">
+            <label>Повторов на метод и размер DOM<input id="samples" type="number" min="10" max="100"
+                    value="10"><small>Минимум 10; для итоговой серии рекомендуется 30–50.</small></label>
+            <label>Размеры DOM<select id="sizes" multiple size="3">
+                    <option value="100" selected>100 элементов</option>
+                    <option value="500" selected>500 элементов</option>
+                    <option value="1000" selected>1000 элементов</option>
+                </select><small>Можно выбрать несколько значений.</small></label>
+            <div class="actions"><button id="run" class="primary">Запустить эксперимент</button><button id="export"
+                    disabled>Экспорт CSV</button><button id="clear">Очистить</button></div>
+            <p id="status">Готово. Перед запуском закройте лишние вкладки.</p>
+        </section>
+        <section class="panel">
+            <h2>Сравниваемые методы</h2>
+            <div class="methods">
+                <article><b>A · Базовый</b>
+                    <h3>Чередование чтения и записи</h3>
+                    <p>Для каждого элемента меняется ширина, затем читается offsetHeight. Это может вызывать
+                        принудительный layout.</p>
+                </article>
+                <article><b>B · Группировка</b>
+                    <h3>Сначала чтение, затем запись</h3>
+                    <p>Сначала считываются размеры всех элементов, затем меняется их ширина.</p>
+                </article>
+                <article><b>C · CSS</b>
+                    <h3>Изменение класса контейнера</h3>
+                    <p>Один атрибут контейнера активирует CSS-правило для всех дочерних элементов.</p>
+                </article>
+            </div>
+        </section>
+        <section class="panel">
+            <h2>Результаты измерений</h2>
+            <p class="muted">Длительность синхронного сценария, мс: среднее, медиана и P95.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Элементов</th>
+                            <th>Метод</th>
+                            <th>N</th>
+                            <th>Среднее, мс</th>
+                            <th>Медиана, мс</th>
+                            <th>P95, мс</th>
+                            <th>Мин.–макс., мс</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results">
+                        <tr>
+                            <td colspan="7">Пока нет результатов.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="chart"></div>
+            <p class="note">Это время синхронного сценария, а не полное время отображения кадра. События Layout и Forced
+                Reflow дополнительно проверяются через Chrome DevTools → Performance.</p>
+        </section>
+        <section class="panel">
+            <h2>Тестовая область</h2>
+            <p class="muted">Скрытая за пределами экрана, но отрисовываемая браузером область с тестовыми элементами.
+            </p>
+            <div id="host"></div>
+        </section>
+        <footer>Учебно-научный эксперимент · Результаты зависят от браузера, оборудования и фоновой нагрузки · Бирюков Егор · Ставрополь</footer>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
