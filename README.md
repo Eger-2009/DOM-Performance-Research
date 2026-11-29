@@ -2,7 +2,7 @@
 # Исследование влияния оптимизации операций с DOM на производительность клиентской части веб-приложений
 
 <p align="center">
-  <strong>Экспериментальное исследование производительности DOM-операций в JavaScript</strong>
+  <strong>Научная работа по экспериментальному исследованию производительности DOM-операций в JavaScript</strong>
 </p>
 
 <p align="center">
@@ -14,7 +14,7 @@
 
 ## 📌 О проекте
 
-Данный репозиторий посвящён экспериментальному исследованию влияния различных стратегий работы с **DOM (Document Object Model)** на производительность клиентской части веб-приложений.
+Данный репозиторий посвящён научной работе по экспериментальному исследованию влияния различных стратегий работы с **DOM (Document Object Model)** на производительность клиентской части веб-приложений.
 
 Основная задача исследования — определить, насколько порядок выполнения операций чтения и изменения DOM влияет на время обновления интерфейса, количество пересчётов макета (Layout) и общую эффективность выполнения JavaScript-сценариев.
 
@@ -91,7 +91,7 @@ const height = element.offsetHeight;
 - CSS3;
 - JavaScript;
 - Performance API;
-- Chrome DevTools Performance.
+- DevTools Performance.
 
 ### Параметры эксперимента
 
@@ -343,12 +343,6 @@ container.setAttribute("data-expanded", "true");
 2. Wilson, A. Avoid large, complex layouts and layout thrashing. web.dev.  
    https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing
 
-3. Performance: now() method. MDN Web Docs.  
-   https://developer.mozilla.org/en-US/docs/Web/API/Performance/now
-
-4. Analyze runtime performance. Chrome for Developers.  
-   https://developer.chrome.com/docs/devtools/performance
-
 ---
 
 ## 👨‍🎓 Авторы исследования
@@ -368,5 +362,3 @@ container.setAttribute("data-expanded", "true");
 Все числовые показатели, значения времени выполнения и результаты профилирования приведены в соответствии с проведёнными измерениями.
 
 Данный репозиторий представляет исследовательскую работу, посвящённую сравнению стратегий взаимодействия JavaScript с DOM и оценке их влияния на производительность браузера.
-
-При подготовке научного текста использовался ChatGPT для языкового редактирования и унификации оформления.
